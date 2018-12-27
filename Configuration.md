@@ -2,8 +2,7 @@
 When `autoplayer` is launched, there are a few options/possibilities for the user to teak and
 play with. Below, I've listed all possible ways to configure the program from the commandline.
 
-_**Note:** These flags can be combined in any way, but the last option that has been given
-suppresses all others._
+_**Note:** All these flags can only be set once, to prevent undefined behaviour._
 
 | Option | Meaning
 |:---:|:---
@@ -15,6 +14,7 @@ suppresses all others._
 | `-i`, `--instruments` | An instruments file to load.
 | `-s`, `--styles` | A styles file to load.
 | `-k`, `--clefs` | A clefs file to load.
+| `-m`, `--markov` | Generates some Markov Chain files (CSV) that have been generated due to the training that this argument does on the directory.<br>_Should not **yet** be used!_
 
 # Config File
 It is also possible to load a config file into `autoplayer`, to allow for further and
@@ -68,7 +68,7 @@ The file contains of the following tree structure and fields:
  discarded if the corresponding flags have been set._
  - `generation`: This field contains all detailed information about which algorithms to use
  in generating the specific music itself. It describes the rules to follow in order to obtain
- the same result. (See the Algorithms page for details on individual algorithms.)
+ the same result. (See the `Algorithms` page for details on individual algorithms.)
  It consists of:
     - `pitch`: The algorithm to use when creating the pitches. It can be one of the following:
        - `random-piano`: To generate completely random pitches, playable by a keyboard/piano.
@@ -84,11 +84,7 @@ The file contains of the following tree structure and fields:
        - `accompaniment`: Uses a very simple algorithm to generate good-sounding
        music, based upon the `options.pitch.schematic` schema and the `style.chord-progression`
        values. The schematic can be created/read as follows (it's based upon [this site](https://chordchord.com/)).
-       <br>It's a string of a power-2 length (e.g. `1`, `2`, `4`, `8`...) containing a
-       sequence of `A`s, `B`s and/or `C`s. An `A` means the bottom note needs to be
-       used, a `B` says it'll use the chord's middle and `C` uses the top note.
-       The `B` takes minor chords into a count, meaning that any chord-progression
-       may contain a minor chord (e.g. `Em`).<br>_**Note:** This algorithm actually
+       <br>_**Note:** This algorithm actually
        does not use any randomization._
        - Anything else will generate completely random pitches within the entire music range.
     - `rhythm`: The algorithm to use for rhythms. The `options.rhythm.smallest` and 
@@ -161,5 +157,6 @@ The file contains of the following tree structure and fields:
  
 For more info, please take a look at the `main/config/default.json` config file.
 
-_**Note:** This file will be read and used as (default) input (config) for the program on
-launch, so any changes to this file will change your default values._
+_**Note:** The `main/config/default.json` file will be read and used as (default) input
+(config) for the program on launch, so any changes to this file will change your default
+values._

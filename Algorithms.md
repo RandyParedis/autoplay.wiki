@@ -1,10 +1,22 @@
-# Algorithms
 Random Music Generation technically consists of three parts (with some exceptions when talking
 about _chords_, _staccatos_...), which I've called **Random Pitch Generation (RPG)**,
 **Random Rythm Generation (RRG)** and **Random Dynamics Generation (RDG)**.
 
 I've decided to take a look at all three of these types of algorithms separately to get
-the best result.
+the best result (whereas the RDG is seen as an additional extension and will thus not
+be supported for now).
+
+## Rest Generation
+Before the algorithms are discussed, please be aware that rests use a completely different
+way of being generated. It uses `generation.rest-ratio` value (which is a decimal between
+0 and 1) in the config file and it tries to change that percentage of notes to rests.
+
+Not all notes can be changed, in order to prevent inaccurate and terrible-sounding music.
+These are the exceptions:
+- Notes that already have been turned into a rest
+- Notes that are tied in any way whatsoever.
+
+These exceptions also disallow possible infinite loops.
 
 ## Random Pitch Generation (RPG)
 The general idea behind RPG is basically an extension on the normal RNGs. After doing
@@ -34,8 +46,10 @@ for each item in array do
 done
 ```
 
-Before the algorithms are discussed, please be aware that rests are not taken into a
-count at the moment. This could be a 80/20 rule between note and rest.
+### Algorithms
+
+Besides the listing below, the styling and other config values are taken into a count,
+rendering this page as a simplification of what's actually going on.
 
 The algorithms I've come up with (with `pn` the new pitch and `po` the
 old/previous one) are:
@@ -44,28 +58,46 @@ old/previous one) are:
 This is maybe one of the easiest algorithms that we could use (with the exception of a
 semitone musical piece). Basically it generates a random note somewhere in the musical
 spectrum.
+```
+pn = choose(range(0, 127))
+```
+_To use this algorithm, set the `generation.pitch` value to anything that does not appear
+in this file; e.g. `randomized`._
 
-`pn = choose(range(0, 127))`
+#### Random Piano
+As a more constrictive version of the `Totally Random` algorithm, this method generates
+a random note somewhere in the spectrum of all notes that can be played on a piano.
+```
+pn = choose(range(21, 108))
+```
+_To use this algorithm, set the `generation.pitch` value to `random-piano`._
 
 #### Brownian Motion
 Most music pieces don't make a lot of jumps. This algorithm, based upon the movement
 of small particles that are randomly bombarded by molecules of the surrounding medium,
 basically forces the jumps to be somewhere between three pitches above or below the
 currently played note. [More info here.](https://quod.lib.umich.edu/s/spobooks/bbv9810.0001.001/1:18/--algorithmic-composition-a-gentle-introduction-to-music?rgn=div1;view=fulltext#18.5)
+```
+pn = choose(range(-3, 3)) + po
+```
 
-`pn = choose(range(-3, 3)) + po`
+Without loss of generality, the range of `-3` to `3` can be customizable via the 
+`generation.options.pitch.min` and `generation.options.pitch.max` values.
 
-Without loss of generality, the range of `-3` to `3` can be customizable.
+_To use this algorithm, set the `generation.pitch` value to `brownian-motion`._
 
 #### 1/f Noise
 As discussed [here](https://quod.lib.umich.edu/s/spobooks/bbv9810.0001.001/1:18/--algorithmic-composition-a-gentle-introduction-to-music?rgn=div1;view=fulltext#18.7),
 1/f Noise is a very special class of noise and recurs often in nature. Besides the
-strangely easy algorithm created by Richard F. Voss, there are a few issues: a good
-selection of the sides of the dice, the mappings and the table to use.
+strangely easy algorithm created by Richard F. Voss (see [this](https://quod.lib.umich.edu/s/spobooks/bbv9810.0001.001/1:18/--algorithmic-composition-a-gentle-introduction-to-music?rgn=div1;view=fulltext#18.7)),
+there are a few issues: a good selection of the sides of the dice,
+the mappings and the table to use.
 
-We can say (for instance) that we will use 5-sided "dice", as discussed on the site,
-but will we only stay in the same octave, only move up, or shift the result over, so we
-get a similar range to the **Brownian Motion**?
+In the implementation of the code, all possible values to be selected (based on the style and
+other settings) are distributed uniformly over 3 dice. The table we use is the same as on
+the page (the binary representation of all numbers in [0, 7]).
+
+_To use this algorithm, set the `generation.pitch` value to `1/f-noise`._
 
 #### Centralized
 Invented as a stepping-stone to the **Gaussian Voicing** implementation, this algorithm
@@ -73,8 +105,10 @@ came to be. It basically says that the chance for each note chosen is the highes
 middle of our pitch range, playing the piece mostly around the central octave.
 
 It uses the Gauss-curve of a standard normal distribution.
-
-`pn = gaussian(range(0, 127))`
+```
+pn = gaussian(range(0, 127))
+```
+_To use this algorithm, set the `generation.pitch` value to `centralized`._
 
 #### Gaussian Voicing
 **Voicing** generally is a technique most experienced composers and pianists use when
@@ -84,14 +118,31 @@ simple chord.
 
 **Gaussian Voicing** uses the Gauss-curve of a standard normal distribution to focus its
 center around the justly played note.
-
-`pn = gaussian(range(-po, 127-po), -3, 3, true) + po`
+```
+pn = gaussian(range(-po, 127-po), -3, 3, true) + po
+```
 
 (_Note that in the algorithm two shifts of the pitch are required. The first is to centralize
 it around `po`, the second to bring it back to the valid range._)
 
+_This algorithm is currently not available for any use._
+
+#### Accompaniment
+A musical piece will sound way better when it's accompanied by some other ostinatonic
+stave. Looking at the `generation.options.pitch.schematic` and the `style.chord-progression`
+values, it will generate a non-random pitch.
+
+The `schematic` is a string of a power-2 length (e.g. `1`, `2`, `4`, `8`...) containing a
+sequence of `A`s, `B`s and/or `C`s. An `A` means the bottom note needs to be used, a `B`
+says it'll use the chord's middle and `C` uses the top note. The `B` takes minor chords
+into a count, meaning that any chord-progression may contain a minor chord (e.g. `Em`).
+
+_**Note:** This algorithm actually does not use any randomization._
+
 #### Markov Chains
 `pn` will be the following pitch according to a machine-learned markov chain.
+
+_This algorithm is currently not available for any use._
 
 ## Random Rhythm Generation (RRG)
 RRG differs from normal RNGs because instead of picking a random value from 0 to 1 and
@@ -108,66 +159,56 @@ shifting it to fit a range, RRG will have to pick a value from the list below:
 - breve
 - long
 
+_(**Note:** The values above are to be used when representing a rhythm!)_
+
 On top of that, rhythm in music is also determined by the beats per minute,
-which can change throughout the piece. Even though this might seem to complicate things,
-it can actually be separated into two parts:
-1. Pick a rhythm for each note.
-2. Change the speed of the music.
+which can change throughout the piece. For simplicity, we'll never change the BPM
+within the current scope of the project.
 
-Let's discuss both options separately.
-
-### 1. Random Note Rhythms (RNR)
+### Fractions
 Each note is basically a fraction, respectively `1/256`, `1/128`, `1/64`, `1/32`,
 `1/16`, `1/8`, `1/4`, `1/2`, `1/1`, `2/1`, `4/1`; or `2^(-n)` where `n` goes from
-`8` to `-2`; or even `2^(n-8)` for `n` going from `0` to `10`. This concept allows for
-easy RNR, we basically get `rhythm = pow(2, choose(range(0, 10))-8)`, with respect to
-the above mentioned functions and `pow` the power function.
+`8` to `-2`; or even `2^(n-8)` for `n` going from `0` to `10`.
 
-Again, for the actual implementation of this algorithm, there are a few possibilities,
-with the easiest being the **Totally Random** that was described above (of course,
-with another range) and the most natural the **Markov Chain**.
+This concept allows for easy RRG, yielding in `rhythm = pow(2, choose(range(0, 10))-8)`,
+with respect to the above mentioned functions and `pow` the power function.
 
-Another way of implementing this would be to make a list of the most common and best
-sounding note rhythms and picking a random one from that list.
+### Algorithms
+The set of RRG algorithms is notably smaller, but still allows for a customizable and
+acceptable experience.
 
-The only issue with this method is that it does not allow for triplet-like structures
-(unless you make it an edge-case, or you pick randomly if the structure should be a
-triplet). We could of course take a look at how MusicXML and MIDI do this by looking
-at _division_.
+All of the below listed algorithms take the `generation.options.rhythm.smallest` and
+`generation.options.rhythm.largest` config values into a count. These describe respectively
+the smallest and largest possible rhythm values.
 
-##### RNR with Division
-In the beginning of the piece, we choose a certain amount of _divisions_. This number
-represents how long a quarter note takes. For this, we have to determine the smallest
-duration in our piece (we could use the above function on a range of `[0, 6]`). Now we
-divide `1/4` by the fraction representing the smallest duration, so we can determine
-the length of a quarter note in our piece.
+#### Constant
+Starting off easy, we can set the duration of all notes to be the same. This value is
+based upon the `generation.options.rhythm.duration` config value, which defaults to a
+quarter note.
 
-Allowing triplet-like structures (e.g. tuplets) becomes quite easy. We just multiply 
-the length by 3 for a triplet, 5 for a quintuplet, 6 for a sextuplet and so on.
-Multiply by half of the factorial of the max tuplet size will allow for all
-possibilities less than the max tuplet size.
+_To use this algorithm, set the `generation.rhythm` value to anything that does not appear
+in this file; e.g. `constant`._
 
-All and all, `24` is a common value (it allows up to 32nd notes and triplets).
+#### Random
+Again, we can generate completely random rhythms by doing
+```
+rhythm = pow(2, choose(range(0, 10))-8)
+```
+But, in order to give the user more comfort in specializing the score, instead of
+`0` and `10`, it will take a look at the `generation.options.rhythm.smallest` and
+`generation.options.rhythm.largest` config values if they exist.
 
-This could give an algorithm that picks a random value between 1 and four times
-(represents a long note) the division. But then there is the issue of prime numbers.
+_To use this algorithm, set the `generation.rhythm` value to `random`._
 
-##### TL;DR (Too Long; Didn't Read)
-Picking a precise RNR algorithm that makes the music sound good has some unwanted
-difficulties with any algorithm. The best choice would be to pick a value between 0
-and 10 to represent the rhythm (`rhythm = pow(2, choose(range(0, 10))-8)`). Next we
-could choose an augmentation `a` of the rhythm (value between 3 and 9, without 4 and
-with a bigger chance of choosing 3 than any other value). We would remember `a` for `a`
-sequential notes and than choose again if the odds say so.
+#### Brownian Motion
+As discussed for the RPG, Brownian Motion can be used for a lit of different aspects,
+therefore it would make sense to use it also for RRG. This time looking at the 
+`generation.options.rhythm.min` and `generation.options.rhythm.max` values, this algorithm
+creates better music than the above-mentioned ones.
 
-### 2. Random BPM (RBPM)
-We could choose a random BPM every note, but that would be extreme. A better way to
-do is would be to choose a BPM every `n` measures where `n` is also chosen randomly.
+_To use this algorithm, set the `generation.rhythm` value to `brownian-motion`._
 
-Yet, depending on the choice for `n` the musical piece will be a disaster, or a lovely
-harmony. A simple way to do this is to do this after all notes are generated on the
-measures where the style of the music seemingly has changed (using some classification
-algorithm).
+#### Markov Chains
+Again, Markov Chains can be used to generate good rhythms.
 
-For the scope of this project, I've decided not to bother with RBPM outside of the
-first measure.
+_This algorithm is currently not available for any use._

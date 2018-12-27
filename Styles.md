@@ -1,4 +1,3 @@
-# Styles
 All music can be defined by a certain _style_. Although this _style_ might be subject to
 objectivity, it is good to figure out a few predefined rules that make up a general idea of a
 style.
@@ -21,7 +20,8 @@ note in a given part. The `scale` will take this value as the representation of 
 boolean value in the corresponding sequence. It basically allows you to say `C major` (`scale`
 = `diatonic.major`, `root`=`C`)
 - `chance`: A value between 0 and 1 that corresponds to a certain chance that any given part
-will change its last note to the `root` note. Usually, this value is rather large.
+will change its last note to the `root` note. Usually, this value is rather large.<br>
+_**Note:** When the last note is tied in any way, it will not be changed._
 - `fifths`: This represents the key signature of the piece. When `0`, no special signature is
 used. If this value is strictly positive, the first `n` values (`n` is the value to which
 `fifths` is set) of the below-mentioned `sharp list` are used (as sharps) for the signature.
@@ -30,13 +30,17 @@ value of the `fifths` value) of the `flat list`.
   - `sharp list`: `F`, `C`, `G`, `D`, `A`, `E`, `B`
   - `flat list`: `B`, `E`, `A`, `D`, `G`, `C`, `F`
 - `bpm`: The amount of beats per minute of the score. This determines the tempo for the
-defined beat-type.
+defined beat-type.<br>
+_**Note:** Since BPM is not a standard way to denote a piece of music, the final tempo of
+a piece can change from application to application._
 - `time`: The time signature of the score. Contains two fields:
   - `beats`: The amount of beats per measure.
   - `type`: The beat-type of the score.
 - `chord-progression`: A string, containing the chord progression per measure, separated
 by a `-` sign.
-- `from`: This helper field allows a user to simply identify with which style to merge. 
+- `from`: This helper field allows a user to simply identify with which style to merge.
+It is in fact possible to keep on linking styles to one another, since circular dependencies
+can and will be checked upon execution.
 
 None of the above fields are required. If they are not set, the value of the default style
 is used.
@@ -48,8 +52,8 @@ of:
 - `chromatic` or `dodecatonic`: All 12 notes/pitches of a certain octave are used.
 - `diatonic.major`: The general `major` scale.
 - `diatonic.minor`: The general `minor` scale.
-- `whole-tone` or `hexatonic`: There    - Add `chord-progression` option, containing a sequence of chords
-    (as list of chords, joined to a string, using the `-`) are only whole tones in between each step in the scale.
+- `whole-tone` or `hexatonic`: There are only steps of 2 pitches in between all notes that
+are played.
 - `heptatonic.melodic`: The melodic minor scale.
 - `heptatonic.harmonic`: The harmonic minor scale, commonly used from the 17th century to the
 20th century.
