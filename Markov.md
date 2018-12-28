@@ -24,5 +24,7 @@ In the above command, you can see that this flag takes four arguments:
 All three chains are generated at the same time, making sure you don't have to learn three
 times, but only once.
 
-If the files for the chains already exist, the data in them is extended with the new learning
-step. If they don't exist, new files are generated.
+If the files for the chains already exist, it is impossible to append the new data, since
+we can have a matrix with a different size. (Could be solved in an expansion by reading the
+other matrix and merging them).
+If they don't exist, new files are generated.
