@@ -141,8 +141,10 @@ _**Note:** This algorithm actually does not use any randomization._
 
 #### Markov Chains
 `pn` will be the following pitch according to a machine-learned markov chain.
+Depending on the trained data, this algorithm can take rests into a count.
 
-_This algorithm is currently not available for any use._
+_To use this algorithm, set the `generation.pitch` value to `markov-chain` and
+`generation.options.pitch.chain` to the trained chain file._
 
 ## Random Rhythm Generation (RRG)
 RRG differs from normal RNGs because instead of picking a random value from 0 to 1 and
@@ -211,4 +213,5 @@ _To use this algorithm, set the `generation.rhythm` value to `brownian-motion`._
 #### Markov Chains
 Again, Markov Chains can be used to generate good rhythms.
 
-_This algorithm is currently not available for any use._
+_To use this algorithm, set the `generation.rhythm` value to `markov-chain` and
+`generation.options.rhythm.chain` to the trained chain file._
