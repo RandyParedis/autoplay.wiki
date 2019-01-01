@@ -129,6 +129,8 @@ _**Note:** Normal voicing can be obtained using the `brownian-motion` algorithm.
 
 _This algorithm is currently not available for any use._
 
+_To use this algorithm, set the `generation.pitch` value to `gaussian-voicing`._
+
 #### Accompaniment
 A musical piece will sound way better when it's accompanied by some other ostinatonic
 stave. Looking at the `generation.options.pitch.schematic` and the `style.chord-progression`
@@ -140,6 +142,8 @@ says it'll use the chord's middle and `C` uses the top note. The `B` takes minor
 into a count, meaning that any chord-progression may contain a minor chord (e.g. `Em`).
 
 _**Note:** This algorithm actually does not use any randomization._
+
+_To use this algorithm, set the `generation.pitch` value to `accompaniment`._
 
 #### Markov Chains
 `pn` will be the following pitch according to a machine-learned markov chain.
