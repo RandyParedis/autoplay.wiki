@@ -122,8 +122,10 @@ center around the justly played note.
 pn = gaussian(range(-po, 127-po), -3, 3, true) + po
 ```
 
-(_Note that in the algorithm two shifts of the pitch are required. The first is to centralize
-it around `po`, the second to bring it back to the valid range._)
+_**Note:** In the algorithm two shifts of the pitch are required. The first is to centralize
+it around `po`, the second to bring it back to the valid range._
+
+_**Note:** Normal voicing can be obtained using the `brownian-motion` algorithm._
 
 _This algorithm is currently not available for any use._
 
@@ -209,6 +211,15 @@ therefore it would make sense to use it also for RRG. This time looking at the
 creates better music than the above-mentioned ones.
 
 _To use this algorithm, set the `generation.rhythm` value to `brownian-motion`._
+
+#### 1/f Noise
+Similar as with the Brownian Motion, 1/f Noise can be used in a number of contexts.
+Personally, I really like the rhythms that are produced by this algorithm.
+
+_**Note:** You can always set the `generation.options.rhythm.smallest` and
+`generation.options.rhythm.largest` values to get a cleaner result!_
+
+_To use this algorithm, set the `generation.rhythm` value to `1/f-noise`._
 
 #### Markov Chains
 Again, Markov Chains can be used to generate good rhythms.
