@@ -26,14 +26,15 @@ The file contains of the following tree structure and fields:
  
  - `verbose`: When set to `true`, it will show all debug information as well as info,
  warning, error and fatal messages. Therefore, it does the same as the `-v` or `--verbose`
- flag.<br>_**Note:** Please be aware this field will be discarded if the corresponding flags
- have been set._
+ flag.<br>**Default:** `false`
+ <br>_**Note:** Please be aware this field will be discarded if the corresponding
+ flags have been set._
  - `play`: When set to `true`, it will play the music after generation, simulating the
- `-p` or `--play` flags.<br>_**Note:** Please be aware this field will be discarded if
- the corresponding flags have been set._
- - `engine`: This field corresponds to the specific _Random Engine_ has been used, or more
+ `-p` or `--play` flags.<br>**Default:** `false`
+ <br>_**Note:** Please be aware this field will be discarded if the corresponding flags have been set._
+ - `engine` (**required**): This field corresponds to the specific _Random Engine_ has been used, or more
  specifically: which algorithm will be used for generating the random numbers.<br>This field
- can be any of the following:
+ must be any of the following:
     - `lcg64`: Use a linear congruential generator with modulus 2^64
     - `lcg64_shift`: Use a linear congruential generator with modulus 2^64 with additional
                      bit-shift transformation.
@@ -56,16 +57,18 @@ The file contains of the following tree structure and fields:
     - `yarn5s`: Use a multiple recursive generator with 5 feedback taps.
  - `seed`: The seed to give the engine. This way, the same seed returns the same music.
  Obviously, when more options are added and more things are being randomized, the same seed
- will yield different results.
+ will yield different results.<br>**Default:** `0`
  - `length`: The duration of the score to generate, expressed in measures. Defaults to
- 10 when this field is not set.
- - `instruments`: The instruments file to use.<br>_**Note:**
- Please be aware this field will be discarded if the corresponding flags have been
- set._
- - `styles`: The styles file to use.<br>_**Note:** Please be aware this field will
- be discarded if the corresponding flags have been set._
- - `clefs`: The clefs file to use.<br>_**Note:** Please be aware this field will be
+ 10 when this field is not set.<br>**Default:** `10`
+ - `instruments`: The instruments file to use.<br>**Default:**
+ `config/instruments.json`<br>_**Note:** Please be aware this field will be
  discarded if the corresponding flags have been set._
+ - `styles`: The styles file to use.<br>**Default:** `config/styles.json`<br>
+ _**Note:** Please be aware this field will be discarded if the corresponding
+ flags have been set._
+ - `clefs`: The clefs file to use.<br>**Default:** `config/clefs.json`<br>
+ _**Note:** Please be aware this field will be discarded if the corresponding
+ flags have been set._
  - `generation`: This field contains all detailed information about which algorithms to use
  in generating the specific music itself. It describes the rules to follow in order to obtain
  the same result. (See the `Algorithms` page for details on individual algorithms.)
@@ -123,7 +126,7 @@ The file contains of the following tree structure and fields:
       approximation and thus is not a precise representation of the exact percentage.)_
  - `export`: A small sub-tree, containing some values for exporting to MusicXML. When using
  the string `@VERSION@` in the elements of this sub-tree, the current version of autoplay
- will be used.
+ will be used.<br>**Will display an error when omitted.**<br>It contains:
     - `filename`: The filename to export to.
     - `title`: The title of the piece. Not required.
     - `composer`: The composer of the piece.
@@ -131,7 +134,8 @@ The file contains of the following tree structure and fields:
  - `style`: Either a style object, or a string representing a style. See the _Styles_ page
  for more info on these objects.
  - `parts`: A list of different parts, where each element contains the following sub-tree
- (when using an `XML`-file, each part must be inside a `part` element):
+ (when using an `XML`-file, each part must be inside a `part` element).<br>
+ **Will display an error when omitted.**<br>The elements are:
     - `instrument`: A string, containing the MIDI name of an instrument.
     - `instruments`: When the `instrument` element does not exist, it is required that this
     element does exist. It represents another list of instrument object (like this one),
@@ -157,6 +161,6 @@ The file contains of the following tree structure and fields:
  
 For more info, please take a look at the `main/config/default.json` config file.
 
-_**Note:** The `main/config/default.json` file will be read and used as (default) input
-(config) for the program on launch, so any changes to this file will change your default
-values._
+_**Note:** The `main/config/default.json` file will be read and used as input
+(config) for the program on launch, so the contents of this file override the 
+mentioned default values in this file._
