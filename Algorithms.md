@@ -132,6 +132,10 @@ _This algorithm is currently not available for any use._
 _To use this algorithm, set the `generation.pitch` value to `gaussian-voicing`._
 
 #### Accompaniment
+There are a few ways to supply for accompaniment. In the scope of this project, we
+will only take a look at the following two.
+
+##### Schematic Accompaniment
 A musical piece will sound way better when it's accompanied by some other ostinatonic
 stave. Looking at the `generation.options.pitch.schematic` and the `style.chord-progression`
 values, it will generate a non-random pitch.
@@ -143,7 +147,23 @@ into a count, meaning that any chord-progression may contain a minor chord (e.g.
 
 _**Note:** This algorithm actually does not use any randomization._
 
-_To use this algorithm, set the `generation.pitch` value to `accompaniment`._
+_To use this algorithm, set the `generation.pitch` value to `accompaniment` and set
+the `generation.options.pitch.schematic` and `style.chord-progression` values 
+respectively to the required values._
+
+##### Played-Together Accompaniment
+Instead of wondering about the given schematics and progression, it might also be a
+good idea to look at which notes are played simultaneously with the to-be-generated
+note.
+
+Based upon [this article](https://pdfs.semanticscholar.org/f9ae/49807f4ce7a8e966f06a7ef171aa278f6278.pdf),
+the representation of a random chord that's played at this point in time will be
+computed and joined with a random `A`, `B` or `C` value as pseudo-schematic in
+order to compute a good note to accompany the chosen chord.
+
+_To use this algorithm, set the `generation.pitch` value to `accompaniment`, but
+keep the `generation.options.pitch.schematic` and `style.chord-progression` values
+empty._
 
 #### Markov Chains
 `pn` will be the following pitch according to a machine-learned markov chain.
@@ -176,7 +196,7 @@ within the current scope of the project.
 ### Fractions
 Each note is basically a fraction, respectively `1/256`, `1/128`, `1/64`, `1/32`,
 `1/16`, `1/8`, `1/4`, `1/2`, `1/1`, `2/1`, `4/1`; or `2^(-n)` where `n` goes from
-`8` to `-2`; or even `2^(n-8)` for `n` going from `0` to `10`.
+`-8` to `2`; or even `2^(n-8)` for `n` going from `0` to `10`.
 
 This concept allows for easy RRG, yielding in `rhythm = pow(2, choose(range(0, 10))-8)`,
 with respect to the above mentioned functions and `pow` the power function.
