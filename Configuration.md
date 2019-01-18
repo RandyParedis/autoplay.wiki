@@ -116,6 +116,7 @@ The file contains of the following tree structure and fields:
        also be issued and all values will be normalized (divided by the sum).<br>
        Missing values in this list will be mapped to `0`, except for a single note, as
        mentioned above.
+       - `markov-chain`: Use a markov chain to determine the amount of notes.
        - All other values are mapped to generate chords of `options.chord.amount` notes.
     - `options`: An object, representing the additional options of the above-mentioned
     algorithms.
