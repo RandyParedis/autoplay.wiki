@@ -87,8 +87,6 @@ The file contains of the following tree structure and fields:
        - `accompaniment`: Uses a very simple algorithm to generate good-sounding
        music, based upon the `options.pitch.schematic` schema and the `style.chord-progression`
        values. The schematic can be created/read as follows (it's based upon [this site](https://chordchord.com/)).
-       <br>_**Note:** This algorithm actually
-       does not use any randomization._
        - Anything else will generate completely random pitches within the entire music range.
     - `rhythm`: The algorithm to use for rhythms. The `options.rhythm.smallest` and 
     `options.rhythm.largest` options allow the user to specify the minimal and maximal
