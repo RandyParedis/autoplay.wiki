@@ -14,7 +14,7 @@ _**Note:** All these flags can only be set once, to prevent undefined behaviour.
 | `-i`, `--instruments` | An instruments file to load.
 | `-s`, `--styles` | A styles file to load.
 | `-k`, `--clefs` | A clefs file to load.
-| `-m`, `--markov` | Generates some Markov Chain files (CSV) that have been generated due to the training that this argument does on the directory.<br>_Should not **yet** be used!_
+| `-m`, `--markov` | Generates some Markov Chain files (CSV) that have been generated due to the training that this argument does on the directory.
 
 # Config File
 It is also possible to load a config file into `autoplayer`, to allow for further and
